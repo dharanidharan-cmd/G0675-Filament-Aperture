@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FILAMENT APERTURE — Vacuum Tube Light Survival</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Animated Lab Backdrop Canvas (active behind menus) -->
+    <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- ================= MAIN MENU SCREEN ================= -->
+    <section id="screen-menu" class="screen screen--active" aria-label="Main Menu">
+      <div class="menu-frame panel-glass">
+        <div class="tube-header-badge">VACUUM OPTICS LAB // UNIT G0675</div>
+        <div class="iris-emblem" aria-hidden="true">
+          <div class="iris-emblem__ring"></div>
+          <div class="iris-emblem__core"></div>
+        </div>
+        <h1 class="game-title">FILAMENT<br><span>APERTURE</span></h1>
+        <p class="game-subtitle">Focus tungsten light. Rebound off metallic reflectors. Capture sharp silhouettes before the filament fades.</p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary btn-lg" type="button">
+            <span class="btn-glow"></span>
+            PLAY
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary" type="button">LEVEL SELECT</button>
+          <button id="btn-how-to-play" class="btn btn-secondary" type="button">HOW TO PLAY</button>
+        </div>
+
+        <div class="menu-footer">
+          <span class="status-pill"><span class="dot dot--amber"></span> TUNGSTEN ARRAY ONLINE</span>
+          <span class="status-pill">2 CHAMBERS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEVEL SELECT SCREEN ================= -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="modal-frame panel-glass">
+        <div class="panel-top">
+          <div>
+            <div class="eyebrow">LABORATORY CHAMBERS</div>
+            <h2 class="section-title">LEVEL SELECT</h2>
+          </div>
+          <button id="btn-levels-back" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+
+        <div class="level-grid">
+          <article class="level-card" data-level="0">
+            <div class="level-card__header">
+              <span class="level-num">CHAMBER 01</span>
+              <span id="badge-level-1" class="lock-badge lock-badge--unlocked">UNLOCKED</span>
+            </div>
+            <h3 class="level-card__title">FIRST IGNITION</h3>
+            <p class="level-card__desc">Calibrate the tungsten iris, rebound your focused beam off an angled reflector, and avoid overheating the single glass anode.</p>
+            <div class="level-meta">
+              <span>Difficulty: <strong>Easy</strong></span>
+              <span>Targets: <strong>1 Silhouette</strong></span>
+              <span>Anodes: <strong>1</strong></span>
+            </div>
+            <div id="best-level-1" class="level-best">Not yet cleared</div>
+            <button id="btn-start-level-1" class="btn btn-primary" type="button">ENTER CHAMBER 1</button>
+          </article>
+
+          <article id="card-level-2" class="level-card level-card--locked" data-level="1">
+            <div class="level-card__header">
+              <span class="level-num">CHAMBER 02</span>
+              <span id="badge-level-2" class="lock-badge lock-badge--locked">LOCKED</span>
+            </div>
+            <h3 class="level-card__title">SPLIT REFLECTION</h3>
+            <p class="level-card__desc">Two independent optical lanes with dual reflectors and twin glass anodes. Thread a tight beam before the filament dies.</p>
+            <div class="level-meta">
+              <span>Difficulty: <strong>Medium</strong></span>
+              <span>Targets: <strong>2 Silhouettes</strong></span>
+              <span>Anodes: <strong>2</strong></span>
+            </div>
+            <div id="best-level-2" class="level-best">Complete Level 1 to unlock</div>
+            <button id="btn-start-level-2" class="btn btn-primary" type="button" disabled>LOCKED</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW TO PLAY SCREEN ================= -->
+    <section id="screen-howto" class="screen" aria-label="How To Play">
+      <div class="modal-frame panel-glass howto-frame">
+        <div class="panel-top">
+          <div>
+            <div class="eyebrow">OPERATOR MANUAL</div>
+            <h2 class="section-title">HOW TO PLAY</h2>
+          </div>
+          <button id="btn-howto-back" class="btn btn-ghost" type="button">BACK</button>
+        </div>
+
+        <div class="howto-grid">
+          <div class="howto-card">
+            <div class="howto-step">01</div>
+            <h4>BOUNCE OFF BUMPER WALLS</h4>
+            <p>Direct light paths <strong>do not count</strong>. Aim your tungsten beam onto the angled metallic bumper walls to reflect light onto each silhouette target.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-step">02</div>
+            <h4>FOCUS THE IRIS APERTURE</h4>
+            <p>A wide-open iris casts a <strong>blurred</strong> beam, while a closed iris is too dim. Narrow the blades into the <strong>Focused Zone (24%–48%)</strong> to project a razor-sharp silhouette.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-step">03</div>
+            <h4>PROTECT GLASS ANODES</h4>
+            <p>If your beam lingers on a glass anode, it heats up and glows crimson. Redirect the beam or tap <kbd>Space</kbd> to shut the iris and let it cool before 100%.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-step">04</div>
+            <h4>BEAT THE FADE TIMER</h4>
+            <p>Your vacuum filament loses intensity over time. Capture every required silhouette before the timer hits zero.</p>
+          </div>
+        </div>
+
+        <div class="controls-legend">
+          <div class="control-item"><kbd>A</kbd> / <kbd>←</kbd> &amp; <kbd>D</kbd> / <kbd>→</kbd><span>Rotate Aperture Beam</span></div>
+          <div class="control-item"><kbd>W</kbd> / <kbd>↑</kbd> &amp; <kbd>S</kbd> / <kbd>↓</kbd><span>Open / Focus Iris Blades</span></div>
+          <div class="control-item"><kbd>Space</kbd><span>Quick Shutter Open / Close</span></div>
+          <div class="control-item"><kbd>Mouse Drag</kbd><span>Aim Beam / Drag Iris Ring to Focus</span></div>
+          <div class="control-item"><kbd>Scroll</kbd><span>Fine-Tune Aperture Focus</span></div>
+          <div class="control-item"><kbd>R</kbd> / <kbd>Esc</kbd><span>Restart Level / Pause</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAMEPLAY SCREEN ================= -->
+    <section id="screen-game" class="screen screen--game" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-top panel-glass">
+        <div class="hud-brand">
+          <span class="hud-title">FILAMENT APERTURE</span>
+          <span id="hud-level-label" class="hud-level">LEVEL 1 — FIRST IGNITION</span>
+        </div>
+
+        <div class="hud-meters">
+          <div class="meter-box">
+            <div class="meter-label">
+              <span>TIMER</span>
+              <strong id="hud-timer" class="mono-val">01:15</strong>
+            </div>
+            <div class="meter-track"><div id="bar-timer" class="meter-fill meter-fill--amber" style="width:100%"></div></div>
+          </div>
+
+          <div class="meter-box">
+            <div class="meter-label">
+              <span>LIGHT INTENSITY</span>
+              <strong id="hud-intensity" class="mono-val">100%</strong>
+            </div>
+            <div class="meter-track"><div id="bar-intensity" class="meter-fill meter-fill--gold" style="width:100%"></div></div>
+          </div>
+
+          <div class="meter-box meter-box--aperture">
+            <div class="meter-label">
+              <span>IRIS APERTURE</span>
+              <strong id="hud-aperture" class="mono-val">82% WIDE</strong>
+            </div>
+            <input id="slider-aperture" class="aperture-slider" type="range" min="0" max="100" value="82" aria-label="Iris Aperture Opening">
+          </div>
+
+          <div class="meter-box">
+            <div class="meter-label">
+              <span>ANODE TEMP</span>
+              <strong id="hud-heat" class="mono-val">0%</strong>
+            </div>
+            <div class="meter-track"><div id="bar-heat" class="meter-fill meter-fill--heat" style="width:0%"></div></div>
+          </div>
+
+          <div class="target-progress-box">
+            <span class="meter-label-inline">TARGETS</span>
+            <div id="hud-targets" class="target-pips"></div>
+            <strong id="hud-target-count" class="mono-val">0 / 1</strong>
+          </div>
+        </div>
+
+        <div class="hud-buttons">
+          <button id="btn-mute" class="btn btn-icon" type="button" title="Toggle Audio">🔊</button>
+          <button id="btn-hud-restart" class="btn btn-sm" type="button" title="Restart (R)">RESTART</button>
+          <button id="btn-hud-pause" class="btn btn-sm" type="button" title="Pause (ESC)">PAUSE</button>
+        </div>
+      </header>
+
+      <!-- Main Single-Screen Canvas Stage -->
+      <main class="canvas-stage">
+        <div class="canvas-wrapper">
+          <canvas id="gameCanvas" width="1200" height="720"></canvas>
+
+          <!-- Level 1 Interactive Tutorial Panel -->
+          <aside id="tutorial-box" class="tutorial-box panel-glass" aria-live="polite">
+            <div class="tutorial-header">
+              <span>CHAMBER 01 CALIBRATION GUIDE</span>
+              <button id="btn-tutorial-hide" class="tutorial-close" type="button" title="Hide Guide">×</button>
+            </div>
+            <ol class="tutorial-steps">
+              <li id="tut-step-1" class="tut-step tut-step--active"><strong>Open / Close Iris:</strong> Tap <kbd>Space</kbd> for shutter cutoff; use <kbd>W</kbd>/<kbd>S</kbd>, <kbd>Scroll</kbd>, or drag the slider/iris ring to narrow into the <em>Focused</em> zone.</li>
+              <li id="tut-step-2" class="tut-step"><strong>Direct Light:</strong> Drag on canvas or hold <kbd>A</kbd>/<kbd>D</kbd> (<kbd>←</kbd>/<kbd>→</kbd>) to aim toward the angled metallic bumper wall.</li>
+              <li id="tut-step-3" class="tut-step"><strong>Use Bumper Wall:</strong> Bounce the beam off the upper reflector onto the target plate (direct light won't count, and avoid the glass anode!).</li>
+              <li id="tut-step-4" class="tut-step"><strong>Capture Silhouette:</strong> Hold a sharp, focused reflection on the target until its lock ring reaches 100%.</li>
+            </ol>
+          </aside>
+
+          <!-- Pause Overlay -->
+          <div id="overlay-pause" class="canvas-overlay" hidden>
+            <div class="overlay-card panel-glass">
+              <div class="eyebrow">CHAMBER SUSPENDED</div>
+              <h2>PAUSED</h2>
+              <div class="overlay-actions">
+                <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+                <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART LEVEL</button>
+                <button id="btn-pause-levels" class="btn btn-secondary" type="button">LEVEL SELECT</button>
+                <button id="btn-pause-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Victory Overlay -->
+          <div id="overlay-victory" class="canvas-overlay" hidden>
+            <div class="overlay-card panel-glass overlay-card--victory">
+              <div class="eyebrow">EXPOSURE COMPLETE</div>
+              <h2>LEVEL COMPLETED!</h2>
+              <div class="result-stats">
+                <div class="stat-row"><span>Targets Captured</span><strong id="vic-targets">1 / 1</strong></div>
+                <div class="stat-row"><span>Completion Time</span><strong id="vic-time">22.4s</strong></div>
+                <div class="stat-row"><span>Score</span><strong id="vic-score" class="score-highlight">1,850</strong></div>
+              </div>
+              <div id="vic-unlock-note" class="unlock-note" hidden>CHAMBER 02: SPLIT REFLECTION UNLOCKED!</div>
+              <div class="overlay-actions">
+                <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL</button>
+                <button id="btn-vic-replay" class="btn btn-secondary" type="button">REPLAY</button>
+                <button id="btn-vic-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="overlay-gameover" class="canvas-overlay" hidden>
+            <div class="overlay-card panel-glass overlay-card--danger">
+              <div class="eyebrow">CONTAINMENT FAILURE</div>
+              <h2 id="go-title">LIGHT FADED</h2>
+              <p id="go-reason" class="go-reason">The tungsten filament exhausted its charge before all silhouettes were captured.</p>
+              <div class="result-stats">
+                <div class="stat-row"><span>Targets Captured</span><strong id="go-targets">0 / 1</strong></div>
+                <div class="stat-row"><span>Final Score</span><strong id="go-score">0</strong></div>
+              </div>
+              <div class="overlay-actions">
+                <button id="btn-retry" class="btn btn-primary" type="button">RETRY</button>
+                <button id="btn-go-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Control Bar -->
+      <footer class="hud-bottom panel-glass">
+        <span><kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> or <kbd>Drag</kbd> Aim</span>
+        <span><kbd>W</kbd>/<kbd>S</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> or <kbd>Scroll</kbd> Focus Iris</span>
+        <span><kbd>Space</kbd> Shutter Open/Close</span>
+        <span><kbd>R</kbd> Restart</span>
+        <span><kbd>Esc</kbd> Pause</span>
+      </footer>
+    </section>
+  </div>
+
+  <script src="levels.js"></script>
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
